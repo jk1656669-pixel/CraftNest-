@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CraftNest | Handmade with Love</title>
+    <link rel="stylesheet" href="new.css">
+</head>
+<body>
+
+<header class="header">
+    <h1 class="logo">CraftNest.</h1>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#explore">Explore</a>
+        <a href="#categories">Categories</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<main>
+    <!-- HOME -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <p class="small-heading">CELEBRATING LOCAL CREATIVITY</p>
+            <h2>Discover the Art Behind Every Creation</h2>
+            <p>Explore handmade treasures, meet talented artisans and support traditional Indian craftsmanship.</p>
+            <a href="#explore" class="btn">Explore Artisans</a>
+        </div>
+        <img src="3e152fc9-b042-4fa6-8ae5-3aeb44acd0d5.png"
+             alt="Handmade pottery">
+    </section>
+
+    <!-- CATEGORIES -->
+    <section class="section" id="categories">
+        <h2>Explore Categories</h2>
+        <p>Discover art made with passion and creativity.</p>
+
+        <div class="category-container">
+            <article class="category-card">
+                <img src="Screenshot (89).png" alt="Pottery">
+                <h3>Pottery</h3>
+            </article>
+
+            <article class="category-card">
+                <img src="4d911984-e94b-4719-b012-1ade58418da1.png"
+                     alt="Jewellery">
+                <h3>Jewellery</h3>
+            </article>
+
+            <article class="category-card">
+                <img src="HANDLOOM.png" alt="Handloom">
+                <h3>Handloom</h3>
+            </article>
+
+            <article class="category-card">
+                <img src="PAINTING.png" alt="Painting">
+                <h3>Painting</h3>
+            </article>
+        </div>
+    </section>
+
+    <!-- EXPLORE ARTISANS -->
+    <section class="section artisan-list" id="explore">
+        <h2>Explore Local Artisans</h2>
+        <p>Discover talented creators and their beautiful work.</p>
+        <h3>Find Your Favourite Artisan</h3>
+
+        <form class="search-form" id="search-form">
+            <input type="search" id="artisan-search"
+                   placeholder="Search artisan or skill">
+
+            <select id="category-filter">
+                <option value="">All Categories</option>
+                <option value="Pottery">Pottery</option>
+                <option value="Jewellery">Jewellery</option>
+                <option value="Handloom">Handloom</option>
+                <option value="Painting">Painting</option>
+            </select>
+
+            <input type="text" id="location-filter"
+                   placeholder="Enter location">
+
+            <button type="submit">Search</button>
+            <button type="button" id="reset-search" class="reset-btn">Reset</button>
+        </form>
+
+        <p id="search-message" class="search-message"></p>
+
+        <div class="artisan-container">
+
+            <article class="artisan-card"
+                     data-name="Ram Kumar"
+                     data-skill="Pottery Artist"
+                     data-category="Pottery"
+                     data-location="Agra">
+                <img src="POTTERY.png" alt="Pottery by Ram Kumar">
+                <h3>RAM KUMAR</h3>
+                <p>Pottery Artist</p>
+                <p>Location: AGRA</p>
+                <a href="#profile" onclick="showProfile('ram'); return false;">View Profile</a>
+                <button type="button" class="favorite-btn" onclick="favourite(this)">
+                    ♡ Favourite
+                </button>
+            </article>
+
+            <article class="artisan-card"
+                     data-name="Smita Devi"
+                     data-skill="Handloom Artist"
+                     data-category="Handloom"
+                     data-location="Kasol">
+                <img src="HANDLOOMM.png" alt="Handloom by Smita Devi">
+                <h3>SMITA DEVI</h3>
+                <p>Handloom Artist</p>
+                <p>Location: KASOL</p>
+                <a href="#profile" onclick="showProfile('smita'); return false;">View Profile</a>
+                <button type="button" class="favorite-btn" onclick="favourite(this)">
+                    ♡ Favourite
+                </button>
+            </article>
+
+            <article class="artisan-card"
+                     data-name="Neha Singh"
+                     data-skill="Jewellery Artist"
+                     data-category="Jewellery"
+                     data-location="Patna">
+                <img src="JEWELLERYY.png" alt="Jewellery by Neha Singh">
+                <h3>NEHA SINGH</h3>
+                <p>Jewellery Artist</p>
+                <p>Location: PATNA</p>
+                <a href="#profile" onclick="showProfile('neha'); return false;">View Profile</a>
+                <button type="button" class="favorite-btn" onclick="favourite(this)">
+                    ♡ Favourite
+                </button>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- FEATURED ARTISANS -->
+    <section class="section featured-artisans">
+        <h2>Meet Our Artisans</h2>
+        <div class="artisan-container">
+
+            <article class="artisan-card">
+                <img src="POTTERY.png" alt="Ram Kumar pottery">
+                <h3>RAM KUMAR</h3>
+                <p>Pottery Artist | AGRA</p>
+                <a href="#profile" onclick="showProfile('ram'); return false;">View Profile</a>
+            </article>
+
+            <article class="artisan-card">
+                <img src="HANDLOOMM.png" alt="Smita Devi handloom">
+                <h3>SMITA DEVI</h3>
+                <p>Handloom Artist | KASOL</p>
+                <a href="#profile" onclick="showProfile('smita'); return false;">View Profile</a>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- PROFILE -->
+    <section class="profile-section" id="profile">
+        <img id="profile-image" src="POTTERY.png" alt="Artisan profile">
+
+        <div class="profile-details">
+            <h2 id="profile-name">RAM KUMAR</h2>
+            <p id="profile-skill">Pottery Artist</p>
+            <p id="profile-location">Location: AGRA, UTTAR PRADESH</p>
+            <p id="profile-experience">Experience: 8 Years</p>
+            <p id="profile-speciality">Speciality: Handmade Clay Art</p>
+            <p id="profile-about">I create beautiful handmade pottery inspired by traditional Indian art.</p>
+            <a href="#contact" class="btn">Contact Artisan</a>
+        </div>
+    </section>
+
+    <!-- PORTFOLIO -->
+    <section class="section portfolio">
+        <h2>Artisan Portfolio</h2>
+        <p>Explore beautiful handmade creations.</p>
+
+        <div class="category-container">
+            <article class="category-card">
+                <a href="CLAY POT.png" target="_blank">
+                    <img src="CLAY POT.png" alt="Traditional Clay Pot">
+                    <h3>Traditional Clay Pot</h3>
+                </a>
+            </article>
+
+            <article class="category-card">
+                <a href="POTTERYYY.png" target="_blank">
+                    <img src="POTTERYYY.png" alt="Handmade Clay Art">
+                    <h3>Handmade Art Piece</h3>
+                </a>
+            </article>
+        </div>
+    </section>
+
+    <!-- REVIEWS -->
+    <section class="section reviews">
+        <h2>Customer Reviews</h2>
+        <p>Rate an artisan in the Explore section and share your feedback.</p>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="section about-section" id="about">
+        <h2>About CraftNest</h2>
+        <p class="center-text">Connecting Local Talent with the World.</p>
+
+        <h3>Who We Are</h3>
+        <p>CraftNest is a digital platform designed to promote local artisans and their traditional handmade products. We help talented creators showcase their skills and connect with potential customers.</p>
+
+        <h3>Our Mission</h3>
+        <p>To give local artisans digital visibility and encourage people to support handmade products.</p>
+
+        <h3>Our Vision</h3>
+        <p>To preserve traditional art and connect talented artisans with a wider audience.</p>
+
+        <h3>Why Choose CraftNest?</h3>
+        <ul>
+            <li>Discover talented local artisans.</li>
+            <li>Explore unique handmade products.</li>
+            <li>Support traditional Indian craftsmanship.</li>
+            <li>Connect with creators.</li>
+        </ul>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section contact-section" id="contact">
+        <h2>Get In Touch</h2>
+        <p>Have a question? We would love to hear from you.</p>
+
+        <form class="contact-form" id="contact-form">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" required placeholder="Enter your name">
+
+            <label for="email">Email Address</label>
+            <input type="email" id="email" required placeholder="Enter your email">
+
+            <label for="subject">Subject</label>
+            <input type="text" id="subject" placeholder="Enter subject">
+
+            <label for="message">Your Message</label>
+            <textarea id="message" required placeholder="Write your message"></textarea>
+
+            <button type="submit">Send Message</button>
+            <p id="contact-message"></p>
+        </form>
+    </section>
+
+    <!-- ADMIN -->
+    <section class="section admin-section" id="admin">
+        <h2>Artisan Verification Panel</h2>
+        <p>Sample artisan verification details.</p>
+
+        <table>
+            <tr>
+                <th>Artisan Name</th>
+                <th>Skill</th>
+                <th>Location</th>
+                <th>Status</th>
+            </tr>
+            <tr>
+                <td>RAM KUMAR</td>
+                <td>Pottery</td>
+                <td>AGRA</td>
+                <td>Pending</td>
+            </tr>
+            <tr>
+                <td>SMITA DEVI</td>
+                <td>Handloom</td>
+                <td>KASOL</td>
+                <td>Pending</td>
+            </tr>
+            <tr>
+                <td>NEHA SINGH</td>
+                <td>Jewellery</td>
+                <td>PATNA</td>
+                <td>Pending</td>
+            </tr>
+        </table>
+    </section>
+</main>
+
+<footer class="footer">
+    <h2>CraftNest.</h2>
+    <p>Connecting Local Talent with the World.</p>
+    <p>© 2026 CraftNest. All Rights Reserved.</p>
+</footer>
+
+<script src="new.js"></script>
+</body>
+          </html>
+          * {
+    margin: 0;
+    box-sizing: border-box;
+}
+body {
+    font-family: Arial, sans-serif;
+    background-color: #fff0f4;
+    color: #333;
+}
+.header {
+    background-color: #9b4560;
+    color: white;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    color: #fff8f9;
+    font-size: 55px;
+}
+
+nav {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: white;
+    text-decoration: double;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #ffd5e0;
+}
+.hero {
+    background-color: #f1cbd4;
+    padding: 50px 9%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 30px;
+}
+
+.hero-content {
+    width: 55%;
+}
+
+.small-heading {
+    color: #9b4560;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.hero-content h2 {
+    color: #7b3549;
+    font-size: 35px;
+    margin: 15px 0;
+}
+
+.hero-content p {
+    margin-bottom: 18px;
+}
+
+.hero img {
+    width: 40%;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 15px;
+}
+button,
+.btn {
+    display: inline-block;
+    background-color: #9b4560;
+    color: white;
+    padding: 10px 18px;
+    border-radius: 7px;
+    cursor: pointer;
+    text-decoration: none;
+    font-size: 15px;
+}
+.section {
+    padding: 45px 7%;
+    text-align: center;
+}
+
+h2 {
+    color: #7b3549;
+    margin-bottom: 15px;
+}
+
+h3 {
+    color: #9b4560;
+    margin: 12px 0;
+}
+.category-container,
+.artisan-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin-top: 25px;
+}
+
+.category-card {
+    background-color: white;
+    width: 230px;
+    padding: 15px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px #00000015;
+    transition: 0.3s;
+}
+
+.category-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+.category-card a {
+    color: #9b4560;
+    text-decoration: none;
+}
+.artisan-card {
+    background-color: white;
+    width: 260px;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px #00000015;
+    transition: 0.3s;
+}
+
+.artisan-card img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.artisan-card p {
+    margin: 8px 0;
+}
+
+.artisan-card a {
+    display: block;
+    margin: 10px;
+    color: #9b4560;
+    font-weight: bold;
+}
+
+.favorite-btn {
+    margin-top: 10px;
+}
+
+.favorite-btn.favourited {
+    background-color: #7b3549;
+}
+.search-form {
+    margin: 25px 0 10px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+input,
+select,
+textarea {
+    padding: 12px;
+    border: 1px solid #9b4560;
+    border-radius: 7px;
+    font-size: 15px;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: 2px solid #e5a8bb;
+    background-color: #fff0f4;
+}
+
+.reset-btn {
+    background-color: #555;
+}
+
+.search-message {
+    min-height: 25px;
+    color: #7b3549;
+    font-weight: bold;
+}
+.rating-box {
+    margin-top: 15px;
+    padding: 10px;
+    border-top: 1px solid #f1cbd4;
+}
+
+.rating-stars {
+    display: flex;
+    justify-content: center;
+    gap: 2px;
+}
+
+.rating-stars button {
+    padding: 2px 5px;
+    font-size: 25px;
+    background: transparent;
+    color: #f5a623;
+    border: none;
+}
+
+.rating-stars button:hover {
+    background: transparent;
+}
+
+.rating-message {
+    color: #7b3549;
+    font-size: 14px;
+}
+.profile-section {
+    background-color: #f1cbd4;
+    padding: 50px 7%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 35px;
+    flex-wrap: wrap;
+}
+
+.profile-section img {
+    width: 280px;
+    height: 280px;
+    object-fit: cover;
+    border-radius: 15px;
+}
+
+.profile-details {
+    max-width: 500px;
+    width: 100%;
+}
+
+.profile-details p {
+    margin-bottom: 12px;
+}
+.portfolio {
+    background-color: #fff8f9;
+}
+
+.reviews {
+    background-color: #f1cbd4;
+}
+
+.about-section {
+    background-color: #fff8f9;
+    text-align: left;
+}
+
+.about-section h2,
+.center-text {
+    text-align: center;
+}
+
+.about-section ul {
+    margin-left: 25px;
+    line-height: 1.8;
+}
+.contact-form {
+    background-color: white;
+    width: 60%;
+    max-width: 600px;
+    margin: 25px auto;
+    padding: 25px;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+}
+
+.contact-form label {
+    margin-top: 10px;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    margin: 8px 0;
+}
+
+.contact-form textarea {
+    height: 120px;
+    resize: vertical;
+}
+
+#contact-message {
+    margin-top: 10px;
+    color: #7b3549;
+}
+.admin-section {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    margin-top: 25px;
+    border-collapse: collapse;
+    background-color: white;
+}
+
+th,
+td {
+    border: 1px solid #9b4560;
+    padding: 12px;
+}
+
+th {
+    background-color: #7b3549;
+    color: white;
+}
+.footer {
+    background-color: #7b3549;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+.footer h2 {
+    color: white;
+}
+@media (max-width: 700px) {
+    .header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav {
+        justify-content: center;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero-content {
+        width: 100%;
+    }
+
+    .hero-content h2 {
+        font-size: 28px;
+    }
+
+    .hero img {
+        width: 100%;
+        height: 250px;
+    }
+
+    .profile-section {
+        flex-direction: column;
+        text-align: center;
+        padding: 35px 5%;
+    }
+
+    .profile-section img {
+        width: 100%;
+        max-width: 300px;
+        height: 280px;
+    }
+
+    .contact-form {
+        width: 100%;
+    }
+
+    .search-form {
+        flex-direction: column;
+    }
+
+    .search-form input,
+    .search-form select {
+        width: 100%;
+    }
+
+    .artisan-card,
+    .category-card {
+        width: 100%;
+        max-width: 300px;
+    }
+}
+const artisanProfiles = {
+    ram: {
+        name: "RAM KUMAR",
+        skill: "Pottery Artist",
+        location: "Location: AGRA, UTTAR PRADESH",
+        experience: "Experience: 8 Years",
+        speciality: "Speciality: Handmade Clay Art",
+        about: "I create beautiful handmade pottery inspired by traditional Indian art.",
+        image: "POTTERY.png"
+    },
+    smita: {
+        name: "SMITA DEVI",
+        skill: "Handloom Artist",
+        location: "Location: KASOL",
+        experience: "Experience: 5 Years",
+        speciality: "Speciality: Traditional Handloom",
+        about: "I create beautiful handmade handloom products using traditional techniques.",
+        image: "HANDLOOMM.png"
+    },
+    neha: {
+        name: "NEHA SINGH",
+        skill: "Jewellery Artist",
+        location: "Location: PATNA",
+        experience: "Experience: 4 Years",
+        speciality: "Speciality: Handmade Jewellery",
+        about: "I create beautiful handmade jewellery inspired by Indian crafts.",
+        image: "JEWELLERYY.png"
+    }
+};
+function showProfile(artisanKey) {
+    const artisan = artisanProfiles[artisanKey];
+
+    if (!artisan) {
+        return;
+    }
+
+    document.getElementById("profile-name").innerText = artisan.name;
+    document.getElementById("profile-skill").innerText = artisan.skill;
+    document.getElementById("profile-location").innerText = artisan.location;
+    document.getElementById("profile-experience").innerText = artisan.experience;
+    document.getElementById("profile-speciality").innerText = artisan.speciality;
+    document.getElementById("profile-about").innerText = artisan.about;
+    document.getElementById("profile-image").src = artisan.image;
+    document.getElementById("profile-image").alt = artisan.name;
+
+    document.getElementById("profile").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+const searchForm = document.getElementById("search-form");
+const searchInput = document.getElementById("artisan-search");
+const categoryFilter = document.getElementById("category-filter");
+const locationFilter = document.getElementById("location-filter");
+const searchMessage = document.getElementById("search-message");
+
+function searchArtisan() {
+    const searchText = searchInput.value.toLowerCase().trim();
+    const selectedCategory = categoryFilter.value.toLowerCase().trim();
+    const selectedLocation = locationFilter.value.toLowerCase().trim();
+
+    const cards = document.querySelectorAll(".artisan-list .artisan-card");
+    let found = 0;
+
+    cards.forEach(function(card) {
+        const name = card.dataset.name.toLowerCase();
+        const skill = card.dataset.skill.toLowerCase();
+        const category = card.dataset.category.toLowerCase();
+        const location = card.dataset.location.toLowerCase();
+
+        const textMatch =
+            name.includes(searchText) || skill.includes(searchText);
+
+        const categoryMatch =
+            selectedCategory === "" || category === selectedCategory;
+
+        const locationMatch =
+            location.includes(selectedLocation);
+
+        if (textMatch && categoryMatch && locationMatch) {
+            card.style.display = "";
+            found++;
+        } else {
+            card.style.display = "none";
+        }
+    });
+
+    if (found === 0) {
+        searchMessage.innerText = "No artisans found. Try another search!";
+    } else {
+        searchMessage.innerText = found + " artisan(s) found.";
+    }
+}
+
+searchForm.addEventListener("submit", function(event) {
+    event.preventDefault();
+    searchArtisan();
+});
+
+searchInput.addEventListener("input", searchArtisan);
+categoryFilter.addEventListener("change", searchArtisan);
+locationFilter.addEventListener("input", searchArtisan);
+document.getElementById("reset-search").addEventListener("click", function() {
+    searchInput.value = "";
+    categoryFilter.value = "";
+    locationFilter.value = "";
+
+    document.querySelectorAll(".artisan-list .artisan-card").forEach(function(card) {
+        card.style.display = "";
+    });
+
+    searchMessage.innerText = "Showing all artisans.";
+});
+function getSavedFavourites() {
+    return JSON.parse(localStorage.getItem("craftnest-favourites") || "[]");
+}
+
+function favourite(button) {
+    const card = button.closest(".artisan-card");
+    const artisanName = card.dataset.name;
+
+    let favourites = getSavedFavourites();
+
+    if (favourites.includes(artisanName)) {
+        favourites = favourites.filter(function(name) {
+            return name !== artisanName;
+        });
+
+        button.classList.remove("favourited");
+        button.innerText = "♡ Favourite";
+    } else {
+        favourites.push(artisanName);
+
+        button.classList.add("favourited");
+        button.innerText = "♥ Favourite";
+    }
+
+    localStorage.setItem(
+        "craftnest-favourites",
+        JSON.stringify(favourites)
+    );
+}
+
+function loadFavourites() {
+    const favourites = getSavedFavourites();
+
+    document.querySelectorAll(".artisan-list .artisan-card").forEach(function(card) {
+        const name = card.dataset.name;
+        const button = card.querySelector(".favorite-btn");
+
+        if (favourites.includes(name)) {
+            button.classList.add("favourited");
+            button.innerText = "♥ Favourite";
+        }
+    });
+}
+
+loadFavourites();
+function getSavedRatings() {
+    return JSON.parse(localStorage.getItem("craftnest-ratings") || "{}");
+}
+
+function createRatings() {
+    const cards = document.querySelectorAll(".artisan-list .artisan-card");
+
+    cards.forEach(function(card) {
+        const artisanName = card.dataset.name;
+
+        const ratingBox = document.createElement("div");
+        ratingBox.className = "rating-box";
+
+        ratingBox.innerHTML = `
+            <p>Rate this artisan:</p>
+            <div class="rating-stars"></div>
+            <p class="rating-message">No rating yet</p>
+        `;
+
+        card.appendChild(ratingBox);
+
+        const starsContainer = ratingBox.querySelector(".rating-stars");
+        const ratingMessage = ratingBox.querySelector(".rating-message");
+
+        let ratings = getSavedRatings();
+        let currentRating = ratings[artisanName] || 0;
+
+        function updateStars() {
+            const stars = starsContainer.querySelectorAll("button");
+
+            stars.forEach(function(star, index) {
+                if (index < currentRating) {
+                    star.style.opacity = "1";
+                } else {
+                    star.style.opacity = "0.4";
+                }
+            });
+        }
+
+        for (let i = 1; i <= 5; i++) {
+            const star = document.createElement("button");
+
+            star.type = "button";
+            star.innerText = "★";
+            star.setAttribute("aria-label", "Rate " + i + " out of 5");
+
+            star.addEventListener("click", function() {
+                currentRating = i;
+
+                ratings = getSavedRatings();
+                ratings[artisanName] = currentRating;
+
+                localStorage.setItem(
+                    "craftnest-ratings",
+                    JSON.stringify(ratings)
+                );
+
+                ratingMessage.innerText = "Your rating: " + currentRating + "/5";
+                updateStars();
+            });
+
+            starsContainer.appendChild(star);
+        }
+
+        if (currentRating > 0) {
+            ratingMessage.innerText = "Your rating: " + currentRating + "/5";
+        }
+
+        updateStars();
+    });
+}
+
+createRatings();
+const contactForm = document.getElementById("contact-form");
+const contactMessage = document.getElementById("contact-message");
+
+contactForm.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    contactMessage.innerText =
+        "Thank you! Your message has been recorded for this demo.";
+
+    contactForm.reset();
+});
